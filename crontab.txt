@@ -1,0 +1,10 @@
+# Trading Bot Schedule - Weekdays Only, 8 AM to 3 PM
+
+# Start trading bot at 8:00 AM Monday-Friday
+0 8 * * 1-5 pm2 start trading-bot
+
+# Stop trading bot at 3:00 PM Monday-Friday  
+0 15 * * 1-5 pm2 stop trading-bot
+
+# Trigger market analysis every 15 minutes during trading hours (8 AM - 2:45 PM)
+*/15 8-14 * * 1-5 curl -X POST http://localhost:5001/option_alpha_trigger
